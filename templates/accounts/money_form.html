@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} | SecureBank{% endblock %}
+{% block content %}
+<div class="form-card card shadow-sm mx-auto">
+    <div class="card-body p-4">
+        <h1 class="h3 mb-2">{{ action }} Money</h1>
+        <p class="text-body-secondary">Available balance: <strong>${{ account.current_balance|floatformat:2 }}</strong></p>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% include "accounts/form_fields.html" with form=form %}
+            <button class="btn {% if action == 'Deposit' %}btn-success{% else %}btn-warning{% endif %}" type="submit">Confirm {{ action|lower }}</button>
+            <a class="btn btn-outline-secondary" href="{% url 'dashboard' %}">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

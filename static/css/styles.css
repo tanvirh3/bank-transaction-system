@@ -1,0 +1,28 @@
+body {
+    min-height: 100vh;
+    background: var(--bs-tertiary-bg);
+}
+.auth-card {
+    max-width: 470px;
+}
+.form-card {
+    max-width: 560px;
+}
+.summary-card {
+    border-left: 4px solid var(--bs-primary);
+}
+input, select, textarea {
+    display: block;
+    width: 100%;
+    padding: .375rem .75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--bs-body-color);
+    background-color: var(--bs-body-bg);
+    background-clip: padding-box;
+    border: var(--bs-border-width) solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+}
+.helptext ul {
+    margin-bottom: 0;
+}

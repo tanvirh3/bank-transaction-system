@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Create Account | SecureBank{% endblock %}
+{% block content %}
+<div class="form-card card shadow-sm mx-auto">
+    <div class="card-body p-4">
+        <h1 class="h3 mb-3">Create Bank Account</h1>
+        <p class="text-body-secondary">Each registered user may create one bank account.</p>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% include "accounts/form_fields.html" with form=form %}
+            <button class="btn btn-primary" type="submit">Create account</button>
+            <a class="btn btn-outline-secondary" href="{% url 'dashboard' %}">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
