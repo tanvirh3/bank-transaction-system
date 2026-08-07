@@ -1,26 +1,59 @@
 # Bank Account Transaction Management System
 
-A Django assignment project that lets authenticated users create one bank account, deposit and withdraw money, review transaction history, search and filter records, and view dashboard totals.
+A Django web application that allows authenticated users to create and manage their own bank account, deposit and withdraw money, review transaction history, search and filter transactions, and view account statistics from a dashboard.
 
-## Assignment coverage
+## Features
 
-- User registration, login, and logout
-- Login-protected application pages
-- Strict user data isolation
-- One bank account per user
-- Account holder name, account number, and current balance
-- Positive deposit validation
-- Positive withdrawal validation and overdraft prevention
-- Transaction history with type, amount, date/time, and resulting balance
-- Newest transactions first
-- Transaction type and date filtering
-- Dashboard totals using Django aggregation
-- Bonus: pagination
-- Bonus: CSV export
-- Bonus: Bootstrap interface
-- Bonus: dark mode
+* User registration, login, and logout
+* Login-protected application pages
+* User data isolation
+* One bank account per user
+* Account holder name, account number, and current balance
+* Deposit validation
+* Withdrawal validation and overdraft prevention
+* Transaction history with:
 
-## Setup
+  * Transaction type
+  * Amount
+  * Date and time
+  * Balance after transaction
+* Newest transactions displayed first
+* Filter transactions by type
+* Filter transactions by date
+* Dashboard statistics:
+
+  * Current Balance
+  * Total Deposits
+  * Total Withdrawals
+  * Total Transactions
+
+## Bonus Features
+
+* Pagination
+* CSV transaction export
+* Bootstrap responsive interface
+* Dark mode
+
+## Technologies Used
+
+* Python
+* Django
+* SQLite
+* HTML
+* CSS
+* Bootstrap
+* JavaScript
+
+## Setup Instructions
+
+### 1. Clone the repository
+
+```bash
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd bank-transaction-system
+```
+
+### 2. Create a virtual environment
 
 ```bash
 python -m venv .venv
@@ -38,39 +71,139 @@ macOS/Linux:
 source .venv/bin/activate
 ```
 
-Install and run:
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
+```
+
+### 4. Apply database migrations
+
+```bash
 python manage.py migrate
-python manage.py createsuperuser
+```
+
+### 5. Run the application
+
+```bash
 python manage.py runserver
 ```
 
-Open `http://127.0.0.1:8000/`.
+Open the application at:
 
-## Run tests
+```text
+http://127.0.0.1:8000/
+```
+
+### Optional: Create an Admin User
+
+```bash
+python manage.py createsuperuser
+```
+
+The Django Admin panel can then be accessed at:
+
+```text
+http://127.0.0.1:8000/admin/
+```
+
+## Sample Database
+
+A sample SQLite database is included in the repository:
+
+```text
+db.sqlite3
+```
+
+The database contains sample application data for demonstration and assignment evaluation.
+
+All account numbers, users, balances, and transactions in the sample database are demonstration data only.
+
+## Screenshots
+
+### Registration
+
+![Registration](screenshots/registration.jpg)
+
+### Login
+
+![Login](screenshots/login.jpg)
+
+### Dashboard
+
+![Dashboard](screenshots/dashboard.jpg)
+
+### Deposit / Withdraw
+
+![Deposit and Withdraw](screenshots/deposit.jpg)
+
+### Transaction History
+
+![Transaction History](screenshots/transaction_history.jpg)
+
+> The screenshots are stored inside the `screenshots/` directory.
+
+## Run Tests
 
 ```bash
 python manage.py test
 ```
 
-## Main security decisions
+## Security Implementation
 
-1. Every application view uses `@login_required`.
-2. Accounts are always queried with `user=request.user`.
-3. Transaction queries start from the logged-in user's account.
-4. Forms use POST and CSRF tokens for state-changing operations.
-5. Money uses `DecimalField`, not floating-point values.
+The application includes several controls to protect user accounts and transaction data.
+
+1. Application views use `@login_required` to prevent unauthenticated access.
+2. Bank accounts are queried using `user=request.user`.
+3. Transaction queries are restricted to the logged-in user's bank account.
+4. State-changing forms use the POST method and Django CSRF protection.
+5. Financial values use `DecimalField` instead of floating-point values.
 6. Deposits and withdrawals run inside `transaction.atomic()`.
-7. `select_for_update()` locks the account row on databases that support row-level locks, preventing overlapping balance updates.
-8. Withdrawals are rejected when the requested amount is greater than the current balance.
+7. `select_for_update()` is used to protect balance updates on databases that support row-level locking.
+8. Withdrawal requests are rejected when the requested amount exceeds the current balance.
+9. Users cannot access another user's bank account or transaction history.
 
-## Model relationship
+## Model Relationships
 
-- `User` to `BankAccount`: one-to-one
-- `BankAccount` to `Transaction`: one-to-many
+### User → BankAccount
+
+One-to-One relationship.
+
+Each registered user can have one bank account.
+
+```text
+User 1 ───── 1 BankAccount
+```
+
+### BankAccount → Transaction
+
+One-to-Many relationship.
+
+One bank account can contain many transactions.
+
+```text
+BankAccount 1 ───── Many Transactions
+```
+
+## Project Structure
+
+```text
+bank-transaction-system/
+│
+├── accounts/
+├── bank_system/
+├── static/
+├── templates/
+├── screenshots/
+├── db.sqlite3
+├── manage.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
 ## Notes
 
-SQLite is suitable for this assignment and local development. A production financial system should use PostgreSQL, environment-based secrets, HTTPS, audit logging, stronger authorization rules, and independent reconciliation controls.
+SQLite is used because it is suitable for this assignment and local development.
+
+A real production financial application should use additional controls such as PostgreSQL, environment-based secrets, HTTPS, detailed audit logging, stronger authorization policies, monitoring, backups, and independent financial reconciliation.
